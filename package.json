@@ -5,9 +5,11 @@
   "description": "Núcleo compartido de los tableros <marca>.limaretail.com: un cambio aquí llega a todos.",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/ga4.test.mjs tests/build.test.mjs",
+    "test": "node --test tests/ga4.test.mjs tests/utm.test.mjs tests/build.test.mjs",
     "adoptar": "node scripts/adoptar.mjs",
     "publicar": "node scripts/publicar.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

@@ -1,0 +1,62 @@
+/* Enlaces UTM (modulos/utm). Todo bajo #view-utm para no chocar con los estilos de la marca. Los colores
+   salen de las variables de la marca (con respaldo azul): --lrn-utm-line es el borde claro, derivado de
+   --brand para que en un tablero naranja o vino no aparezca un azul de Tierra Films. */
+#view-utm { --lrn-utm-line: color-mix(in srgb, var(--brand, #2563eb) 28%, #fff); }
+#view-utm code { padding: 1px 5px; border-radius: 4px; background: var(--brand-soft, #eff6ff); color: var(--brand-text, #1d4ed8); font-size: .92em; }
+#view-utm .utm-intro { display: block; line-height: 2; margin: 0 0 18px; color: var(--muted, #64748b); font-size: 12px; }
+#view-utm .utm-intro code { padding: 2px 6px; border: 1px solid var(--border, #dbeafe); border-radius: 5px; background: var(--brand-soft, #eff6ff); color: var(--brand-text, #1d4ed8); font-size: 11px; }
+#view-utm .utm-block { margin-bottom: 18px; padding: 0; overflow: hidden; }
+#view-utm .utm-block-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border, #dbeafe); background: #f8fafc; }
+#view-utm .utm-block-head strong { font-size: 13px; }
+#view-utm .utm-block-actions { display: flex; gap: 6px; margin-left: auto; }
+#view-utm .utm-block-foot { padding: 10px 18px 14px; border-top: 1px solid var(--border, #dbeafe); }
+#view-utm .utm-pill { display: inline-flex; align-items: center; overflow: hidden; border: 1px solid var(--lrn-utm-line); border-radius: 6px; background: var(--brand-soft, #eff6ff); }
+#view-utm .utm-pill span { padding: 3px 6px 3px 9px; color: var(--brand-text, #1d4ed8); font-size: 11px; font-weight: 600; white-space: nowrap; }
+#view-utm .utm-pill input { width: 92px; height: 26px; padding: 0 6px; border: 0; border-left: 1px solid var(--lrn-utm-line); background: transparent; color: var(--brand-text, #1d4ed8); font-size: 11px; font-weight: 600; outline: none; }
+#view-utm .utm-campaign { border-top: 1px solid var(--border, #dbeafe); }
+#view-utm .utm-campaign:first-child { border-top: 0; }
+#view-utm .utm-campaign-head { display: flex; align-items: center; padding: 8px 18px; border-bottom: 1px solid #eef2f7; background: #f8fafc; }
+#view-utm .utm-campaign-body { padding: 14px 18px 16px; border-bottom: 1px solid #eef2f7; }
+#view-utm .utm-level { margin: 0; color: var(--muted, #64748b); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+#view-utm .utm-campaign-head .utm-del { margin-left: auto; }
+#view-utm .utm-fields { display: grid; grid-template-columns: 2fr 1fr 2fr; gap: 12px; }
+#view-utm .utm-field { display: flex; min-width: 0; flex-direction: column; gap: 5px; }
+#view-utm .utm-field span { color: var(--muted, #64748b); font-size: 11px; font-weight: 600; }
+#view-utm .utm-field input { height: 36px; min-width: 0; padding: 0 11px; border: 1px solid var(--lrn-utm-line); border-radius: 8px; color: var(--ink, #0f172a); background: #fff; font-size: 12px; }
+#view-utm .utm-field input:focus { border-color: var(--brand, #2563eb); outline: none; }
+#view-utm .utm-field input[readonly] { color: var(--muted, #64748b); background: #f8fafc; }
+#view-utm .utm-preview { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; padding: 4px 9px; border: 1px solid var(--lrn-utm-line); border-radius: 6px; background: var(--brand-soft, #eff6ff); }
+#view-utm .utm-preview[hidden] { display: none; }
+#view-utm .utm-preview-label { color: var(--brand-text, #1d4ed8); font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+#view-utm .utm-preview-value { color: var(--ink, #0f172a); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; }
+#view-utm .utm-tree-wrap { padding: 14px 18px 18px; }
+#view-utm .utm-tree { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+#view-utm .utm-adset { border: 1px solid var(--border, #dbeafe); border-radius: 10px; background: #fff; }
+#view-utm .utm-adset-head { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-bottom: 1px solid #eef2f7; }
+#view-utm .utm-adset-label, #view-utm .utm-ad-label { color: var(--muted, #64748b); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+#view-utm .utm-adset-head input { height: 32px; flex: 1; min-width: 0; padding: 0 10px; border: 1px solid var(--lrn-utm-line); border-radius: 7px; color: var(--ink, #0f172a); font-size: 12px; }
+#view-utm .utm-adset-head input:focus { border-color: var(--brand, #2563eb); outline: none; }
+#view-utm .utm-adset .utm-preview { margin: 8px 12px 0; }
+#view-utm .utm-ads { display: flex; flex-direction: column; gap: 7px; padding: 10px 12px; }
+#view-utm .utm-ad-row { display: flex; align-items: center; gap: 8px; }
+#view-utm .utm-ad-name { width: 190px; height: 30px; padding: 0 9px; border: 1px solid var(--border, #dbeafe); border-radius: 7px; color: var(--ink, #0f172a); font-size: 11px; }
+#view-utm .utm-ad-name:focus { border-color: var(--brand, #2563eb); outline: none; }
+#view-utm .utm-url { flex: 1; min-width: 0; height: 30px; padding: 0 9px; border: 1px solid var(--border, #dbeafe); border-radius: 7px; color: var(--muted, #64748b); background: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; }
+#view-utm .utm-url.has-url { color: var(--brand-text, #1d4ed8); background: var(--brand-soft, #eff6ff); border-color: var(--lrn-utm-line); }
+#view-utm .utm-copy, #view-utm .utm-ghost, #view-utm .utm-add, #view-utm .utm-del { border: 1px solid var(--border, #dbeafe); border-radius: 7px; background: #fff; color: var(--ink, #0f172a); cursor: pointer; }
+#view-utm .utm-copy { height: 30px; padding: 0 11px; color: var(--brand-text, #1d4ed8); font-size: 11px; font-weight: 600; white-space: nowrap; }
+#view-utm .utm-copy:hover, #view-utm .utm-ghost:hover, #view-utm .utm-add:hover { border-color: var(--brand, #2563eb); }
+#view-utm .utm-ghost { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; font-size: 11px; font-weight: 600; }
+#view-utm .utm-add { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; color: var(--brand-text, #1d4ed8); background: var(--brand-soft, #eff6ff); border-color: var(--lrn-utm-line); font-size: 11px; font-weight: 600; }
+#view-utm .utm-del { display: grid; width: 28px; height: 28px; flex: none; place-items: center; color: var(--muted, #64748b); }
+#view-utm .utm-del:hover { border-color: var(--red, #dc2626); color: var(--red, #dc2626); }
+#view-utm .utm-ghost svg, #view-utm .utm-add svg, #view-utm .utm-del svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) {
+  #view-utm .utm-fields { grid-template-columns: 1fr; }
+  #view-utm .utm-ad-row { flex-wrap: wrap; }
+  #view-utm .utm-ad-name, #view-utm .utm-url { width: 100%; flex: 1 1 100%; }
+  #view-utm .utm-block-actions { width: 100%; margin-left: 0; }
+}
+#view-utm .utm-check { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border: 1px solid var(--lrn-utm-line); border-radius: 6px; background: #fff; color: var(--ink, #0f172a); font-size: 11px; cursor: pointer; }
+#view-utm .utm-check input { width: 14px; height: 14px; margin: 0; accent-color: var(--brand, #2563eb); }
+#view-utm .utm-check code { color: var(--brand-text, #1d4ed8); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; }

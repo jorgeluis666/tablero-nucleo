@@ -3,7 +3,12 @@
 Núcleo compartido de los tableros `<marca>.limaretail.com`. **Lo que se cambia aquí llega a todos los tableros**:
 cada tablero descarga el núcleo cuando se publica y lo incrusta en su HTML antes de cifrarlo.
 
-El primer módulo es **GA4 · Google Analytics**.
+Módulos:
+
+| Módulo | Qué hace | Datos |
+|---|---|---|
+| **GA4 · Google Analytics** (`modulos/ga4`) | tráfico del sitio, o cruzado con Google Ads y el CRM | GA4, leído al publicar |
+| **Enlaces UTM** (`modulos/utm`) | arma la dirección etiquetada de cada anuncio (campaña → conjunto → anuncio) | ninguno: se arma en el navegador |
 
 ## El proceso: un cambio, todos los tableros
 
@@ -36,6 +41,9 @@ repo de la marca (público)                      tablero-nucleo
 - **Fuentes**: el núcleo no conoce a ninguna marca. Si un módulo necesita algo propio del tablero (el gasto de
   Google Ads, las filas del CRM), lo pide por nombre con `LRModulos.fuente('adsMeses')`. Cada marca lo declara
   en `js/nucleo-fuentes.js`. Si no lo declara, el módulo funciona con menos (GA4 muestra solo el tráfico).
+- **Si la marca ya tiene su propia vista** con el mismo id (por ejemplo, su propio `view-utm` de antes del
+  núcleo), manda la de la marca: el núcleo no monta la suya ni la toca. Así un módulo puede llegar al núcleo
+  antes de quitar la copia de cada tablero, sin duplicarse.
 - **Datos**: se leen al publicar y viajan solo dentro del HTML cifrado. Los repos de marca son públicos, así
   que ningún dato de cliente se sube a git.
 
@@ -110,6 +118,20 @@ el tablero también se publica, y el workflow deja un aviso.
 | `eventoDatos` | evento de `window` que avisa que los datos de la marca están listos |
 
 Ejemplo: `js/nucleo-fuentes.js` de Tierra Films.
+
+## Enlaces UTM
+
+Arma la dirección de cada anuncio con sus etiquetas, en tres niveles: campaña, conjunto y anuncio.
+- `utm_campaign` = marca + nombre de la campaña. La marca sale de `tablero.config.json`.
+- `utm_term` = nombre del conjunto. En Google puede ir como `{keyword}`, que Google reemplaza por la palabra clave.
+- `utm_content` = nombre del anuncio.
+- No guarda nada: al recargar la página empieza de cero. Exporta CSV por plataforma.
+
+Para mostrar solo algunas plataformas: `"utm": { "plataformas": ["meta", "google"] }` en `tablero.config.json`
+(por defecto Meta, Google y TikTok).
+
+Nexus tiene una copia gemela (`public/tablero/js/utm-builder.js`): un arreglo en `construirUrl()` hay que
+llevarlo también allá.
 
 ## Agregar un módulo nuevo
 

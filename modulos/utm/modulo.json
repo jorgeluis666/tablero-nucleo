@@ -1,0 +1,7 @@
+{
+  "id": "utm",
+  "titulo": "Enlaces UTM",
+  "js": "utm.js",
+  "css": "utm.css",
+  "porDefecto": true
+}
