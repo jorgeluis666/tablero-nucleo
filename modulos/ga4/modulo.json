@@ -1,0 +1,12 @@
+{
+  "id": "ga4",
+  "titulo": "GA4 · Google Analytics",
+  "js": "ga4.js",
+  "css": "ga4.css",
+  "datos": {
+    "script": "sync.mjs",
+    "archivo": "data/ga4.local.json",
+    "secrets": ["GA4_PROPERTY_ID", "GA4_CREDENTIALS"]
+  },
+  "porDefecto": true
+}

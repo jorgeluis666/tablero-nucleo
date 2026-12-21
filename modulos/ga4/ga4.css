@@ -1,0 +1,47 @@
+/* GA4 del núcleo (modulos/ga4/ga4.js). Usa lo común a todos los tableros (.panel, .data-table,
+   .kpi-strip, .kpi-pill, .chart-wrap…) y trae lo suyo con prefijo ga4- o lrn-. Las variables llevan
+   respaldo porque no todas las marcas definen las mismas. */
+#view-ga4 .lrn-mt { margin-top: 20px; }
+#view-ga4 .lrn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+@media (max-width: 1100px) { #view-ga4 .lrn-grid { grid-template-columns: minmax(0, 1fr); } }
+/* Sin esto un panel se estira al ancho de su tabla y la página entera se desplaza de lado. */
+#view-ga4 .lrn-grid > *, #view-ga4 .panel { min-width: 0; }
+
+#view-ga4 .lrn-aviso { margin: 16px 0; padding: 14px 16px; border: 1px solid var(--border, #e2e8f0); border-left: 3px solid var(--brand, #2563eb); border-radius: 10px; background: #fff; font-size: 13px; line-height: 1.55; color: #334155; }
+#view-ga4 .lrn-aviso code { font-size: 12px; }
+
+#view-ga4 .lrn-filtros { display: grid; grid-template-columns: minmax(180px, 260px) minmax(200px, 1fr) minmax(180px, 1fr); gap: 12px; margin: 16px 0; }
+@media (max-width: 900px) { #view-ga4 .lrn-filtros { grid-template-columns: 1fr; } }
+#view-ga4 .lrn-filtro { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; background: #fff; }
+#view-ga4 .lrn-filtro > span { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #64748b; }
+#view-ga4 .lrn-filtro p { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink, #0f172a); }
+#view-ga4 .lrn-filtro small { font-size: 11px; color: #94a3b8; }
+#view-ga4 .lrn-filtro select { font: inherit; font-size: 13px; font-weight: 700; padding: 4px 6px; border: 1px solid var(--border, #e2e8f0); border-radius: 6px; background: #fff; }
+
+#view-ga4 .lrn-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { #view-ga4 .lrn-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#view-ga4 tr.lrn-muted td { color: #64748b; background: #f8fafc; }
+
+.ga4-step { display: grid; grid-template-columns: 170px 1fr 70px; grid-template-rows: auto auto; column-gap: 12px; align-items: center; margin-bottom: 12px; }
+.ga4-step-lbl { font-size: 12px; font-weight: 700; color: var(--ink, #0f172a); }
+.ga4-step-bar { height: 12px; border-radius: 6px; background: #e2e8f0; overflow: hidden; }
+.ga4-step-bar i { display: block; height: 100%; border-radius: 6px; background: var(--brand, #2563eb); }
+.ga4-step-val { font-size: 13px; font-weight: 800; text-align: right; }
+.ga4-step-rate { grid-column: 2 / 4; margin-top: 2px; color: #94a3b8; font-size: 10px; font-weight: 600; }
+.ga4-note { margin-bottom: 10px; padding: 11px 13px; border: 1px solid var(--border, #e2e8f0); border-left-width: 3px; border-radius: 8px; background: #fff; font-size: 12px; line-height: 1.5; color: #334155; }
+.ga4-note.err { border-left-color: var(--red, #dc2626); background: #fef2f2; }
+.ga4-note.warn { border-left-color: #d97706; background: #fffbeb; }
+.ga4-note.info { border-left-color: var(--brand, #2563eb); background: var(--brand-soft, #eff6ff); }
+.ga4-note.ok { border-left-color: var(--green, #059669); background: var(--green-soft, #ecfdf5); }
+.ga4-table { min-width: 1380px; }
+.ga4-table td.ga4-ga, .ga4-ga-head { background: #f5f9ff; }
+.ga4-ga-head { color: var(--brand-text, #1d4ed8) !important; }
+.ga4-crm-head { background: #eff6ff; }
+.ga4-table td.ga4-crm { background: #eff6ff; }
+.ga4-table td.ga4-ok { color: var(--green-text, #047857); font-weight: 700; }
+.ga4-table td.ga4-mid { color: #b45309; font-weight: 700; }
+.ga4-table td.ga4-bad { color: #b91c1c; font-weight: 800; }
+.ga4-events { display: flex; flex-wrap: wrap; gap: 10px; }
+.ga4-ev { display: inline-flex; align-items: baseline; gap: 8px; padding: 9px 12px; border: 1px solid var(--border, #e2e8f0); border-radius: 9px; background: #fff; font-size: 12px; }
+.ga4-ev b { font-size: 15px; }
+.ga4-ev small { color: #94a3b8; font-weight: 600; }

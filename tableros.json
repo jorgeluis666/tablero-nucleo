@@ -1,0 +1,16 @@
+{
+  "_nota": "Tableros que usan el núcleo. publicar.mjs vuelve a publicar los que tienen \"adoptado\": true cuando cambia main. Marca uno como adoptado solo después de fusionar en su repo la rama que corre scripts/adoptar.mjs.",
+  "tableros": [
+    { "marca": "Tierra Films", "repo": "jorgeluis666/objetivos-Tierra-Films", "workflows": ["deploy-pages.yml"], "adoptado": false },
+    { "marca": "Aquarius", "repo": "jorgeluis666/objetivos-Aquarius", "workflows": ["deploy-pages.yml"], "adoptado": false },
+    { "marca": "Hers", "repo": "jorgeluis666/Hers", "workflows": ["deploy-pages.yml"], "adoptado": false },
+    { "marca": "SUMI", "repo": "jorgeluis666/SUMI", "workflows": ["deploy-pages.yml"], "adoptado": false },
+    { "marca": "Amador", "repo": "jorgeluis666/objetivos-Amador", "workflows": ["deploy-pages.yml", "deploy-hosting.yml"], "adoptado": false },
+    { "marca": "Excambiare", "repo": "jorgeluis666/objetivos-Excambiare", "workflows": ["deploy-pages.yml"], "adoptado": false },
+    { "marca": "Mr Paleta", "repo": "jorgeluis666/objetivos-Mrpaleta", "workflows": ["deploy-pages.yml"], "adoptado": false },
+    { "marca": "Mr Sushi", "repo": "jorgeluis666/objetivos-Mrsushi", "workflows": ["deploy-pages.yml"], "adoptado": false },
+    { "marca": "Terminal Pesquero", "repo": "jorgeluis666/objetivos-TP", "workflows": ["deploy-pages.yml"], "adoptado": false },
+    { "marca": "TLM", "repo": "jorgeluis666/objetivos-TLM", "workflows": [], "adoptado": false, "pendiente": "Ningún workflow corre scripts/build.js: falta definir cómo se publica." },
+    { "marca": "Royal Baby", "repo": "jorgeluis666/objetivo-ventas-RB", "workflows": [], "adoptado": false, "pendiente": "Arquitectura distinta (sin VIEW_META) y su propio GA4 de e-commerce." }
+  ]
+}

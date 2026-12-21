@@ -1,0 +1,47 @@
+# Pruebas del núcleo en cada cambio y, al fusionar en main, nueva publicación de los tableros adoptados
+# (tableros.json) para que tomen el cambio enseguida. Sin el secret TABLEROS_TOKEN no se lanza nada: cada
+# tablero lo toma en su publicación diaria programada.
+name: Núcleo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      marca:
+        description: 'Publicar solo esta marca (vacío = todas las adoptadas)'
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nucleo-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - run: node --test tests/ga4.test.mjs tests/build.test.mjs
+
+  publicar:
+    needs: pruebas
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: Volver a publicar los tableros
+        env:
+          TABLEROS_TOKEN: ${{ secrets.TABLEROS_TOKEN }}
+          MARCA: ${{ inputs.marca }}
+        run: |
+          if [ -n "$MARCA" ]; then node scripts/publicar.mjs --marca "$MARCA"; else node scripts/publicar.mjs; fi

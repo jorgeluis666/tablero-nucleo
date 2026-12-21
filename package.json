@@ -1,0 +1,13 @@
+{
+  "name": "tablero-nucleo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Núcleo compartido de los tableros <marca>.limaretail.com: un cambio aquí llega a todos.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/ga4.test.mjs tests/build.test.mjs",
+    "adoptar": "node scripts/adoptar.mjs",
+    "publicar": "node scripts/publicar.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
