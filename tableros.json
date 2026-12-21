@@ -1,7 +1,7 @@
 {
   "_nota": "Tableros que usan el núcleo. publicar.mjs vuelve a publicar los que tienen \"adoptado\": true cuando cambia main. Marca uno como adoptado solo después de fusionar en su repo la rama que corre scripts/adoptar.mjs.",
   "tableros": [
-    { "marca": "Tierra Films", "repo": "jorgeluis666/objetivos-Tierra-Films", "workflows": ["deploy-pages.yml"], "adoptado": false },
+    { "marca": "Tierra Films", "repo": "jorgeluis666/objetivos-Tierra-Films", "workflows": ["deploy-pages.yml"], "adoptado": true },
     { "marca": "Aquarius", "repo": "jorgeluis666/objetivos-Aquarius", "workflows": ["deploy-pages.yml"], "adoptado": false },
     { "marca": "Hers", "repo": "jorgeluis666/Hers", "workflows": ["deploy-pages.yml"], "adoptado": false },
     { "marca": "SUMI", "repo": "jorgeluis666/SUMI", "workflows": ["deploy-pages.yml"], "adoptado": false },
